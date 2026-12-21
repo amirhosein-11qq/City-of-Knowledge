@@ -1,0 +1,18 @@
+# پوشه‌های ساخت
+android/app/build/
+android/build/
+android/.gradle/
+android/local.properties
+android/captures/
+android/.cxx/
+
+# فایل‌هایی که در زمان ساخت از ریشه‌ی پروژه کپی می‌شوند
+android/app/src/main/assets/www/
+android/app/src/main/res/drawable/ic_launcher.png
+
+# سیستم
+.DS_Store
+Thumbs.db
+*.iml
+.idea/
+out/

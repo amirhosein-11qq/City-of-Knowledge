@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#241a12">
+<title>سفر به شهر دانش | گسترش علوم و فنون در دوره اسلامی</title>
+<link rel="stylesheet" href="src/styles.css">
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+</head>
+<body>
+<canvas id="scene"></canvas>
+<div id="labels" aria-hidden="true"></div>
+
+<header id="topbar" class="panel">
+  <div class="brand">
+    <span class="brand-dot"></span>
+    <div class="brand-text">
+      <b>سفر به شهر دانش</b>
+      <small>گسترش علوم و فنون در دوره اسلامی</small>
+    </div>
+  </div>
+
+  <div class="badges">
+    <span id="badgeText">۰ از ۶ نشان</span>
+    <div id="badgeRow"></div>
+  </div>
+
+  <div class="actions">
+    <button id="btnMissions" class="icon-btn" type="button">مأموریت‌ها</button>
+    <button id="btnHelp" class="icon-btn" type="button">راهنما</button>
+    <button id="btnSound" class="icon-btn" type="button" aria-pressed="true">صدا</button>
+  </div>
+</header>
+
+<div id="hint" class="hint"></div>
+
+<aside id="missionPanel" class="panel">
+  <div class="panel-head">
+    <h3>مأموریت‌های من</h3>
+    <button id="missionClose" class="close" type="button" aria-label="بستن">×</button>
+  </div>
+  <ul id="missionList"></ul>
+  <div class="centers">
+    <h4>بازدید از مراکز علمی</h4>
+    <div id="centerList" class="center-list"></div>
+  </div>
+</aside>
+
+<aside id="infoPanel" class="panel">
+  <button id="infoClose" class="close" type="button" aria-label="بستن">×</button>
+  <span id="infoTag" class="tag"></span>
+  <h2 id="infoTitle"></h2>
+  <p id="infoDesc"></p>
+  <div class="usebox">
+    <b>کاربرد تاریخی</b>
+    <p id="infoUse"></p>
+  </div>
+  <button id="infoAnim" class="cta" type="button">نمایش انیمیشن</button>
+</aside>
+
+<div id="joystick" aria-hidden="true"><div id="stick"></div></div>
+
+<div id="minimap">
+  <canvas id="mapCanvas" width="260" height="260"></canvas>
+  <span class="map-caption">نقشه شهر</span>
+</div>
+
+<div id="dialogue" class="panel">
+  <div class="d-avatar">ح</div>
+  <div class="d-body">
+    <b>حکیم دانا</b>
+    <p id="dialogueText"></p>
+    <div class="d-actions">
+      <button id="dialogueGo" class="cta" type="button">به من نشان بده</button>
+      <button id="dialogueClose" class="ghost" type="button">بعداً</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<div id="modal" class="overlay">
+  <div class="sheet">
+    <button id="modalClose" class="close" type="button" aria-label="بستن">×</button>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<div id="loading" class="overlay show">
+  <div class="start-card">
+    <div class="seal">﷽</div>
+    <h1>سفر به شهر دانش</h1>
+    <p class="lead">یک پژوهشگر جوان هستی و به شهری تاریخی رسیده‌ای که دانشمندان مسلمان در آن علم و فن می‌آموختند. همراه «حکیم دانا» در شهر بگرد، شش عامل گسترش علوم را پیدا کن و چهار مرکز علمی را ببین.</p>
+    <ul class="keylist">
+      <li><b>حرکت:</b> کلیدهای W A S D یا جهت‌نما — روی موبایل با اهرم لمسی</li>
+      <li><b>چرخش دوربین:</b> کشیدن با ماوس یا انگشت (۳۶۰ درجه)</li>
+      <li><b>زوم:</b> چرخ ماوس یا دو انگشت</li>
+      <li><b>بررسی اشیا:</b> کلیک یا لمس هر شیء درخشان</li>
+    </ul>
+    <button id="btnStart" class="cta big" type="button">شروع سفر</button>
+    <div class="load-note" id="loadNote">در حال آماده‌سازی شهر…</div>
+  </div>
+</div>
+
+<script type="module" src="src/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,70 @@
+name: Build Android APK
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Copy web app into Android assets
+        run: |
+          set -e
+          mkdir -p android/app/src/main/assets/www
+          rm -rf android/app/src/main/assets/www
+          mkdir -p android/app/src/main/assets/www
+          cp -r index.html src vendor favicon.png apple-touch-icon.png android/app/src/main/assets/www/
+          mkdir -p android/app/src/main/res/drawable
+          cp apple-touch-icon.png android/app/src/main/res/drawable/ic_launcher.png
+          echo "--- assets ---"
+          ls -R android/app/src/main/assets/www | head -40
+
+      - name: Build release APK
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleRelease --no-daemon --stacktrace
+
+      - name: Collect APK
+        run: |
+          set -e
+          mkdir -p out
+          cp android/app/build/outputs/apk/release/app-release.apk out/Shahr-Danesh-Android.apk
+          ls -lh out
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: shahr-danesh-apk
+          path: out/Shahr-Danesh-Android.apk
+          if-no-files-found: error
+
+      - name: Publish APK to a GitHub release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: apk
+          name: شهر دانش — نسخه اندروید
+          body: |
+            **نصب روی گوشی اندروید**
+
+            1. فایل `Shahr-Danesh-Android.apk` را دانلود کنید.
+            2. اگر پیام «نصب از منابع ناشناس» آمد، اجازه دهید.
+            3. نصب و اجرا.
+
+            این فایل به‌طور خودکار از همین مخزن ساخته می‌شود.
+          files: out/Shahr-Danesh-Android.apk
+          fail_on_unmatched_files: true
